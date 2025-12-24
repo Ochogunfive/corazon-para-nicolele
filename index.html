@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Corazón para Nicole</title>
+   <style>
+      body {
+         background-color: #0b1522;
+         margin: 0;
+         height: 100vh;
+         display: flex;
+         justify-content: center;
+         align-items: center;
+         overflow: hidden;
+         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      /* Botón elegante para iniciar en iPhone */
+      #btnPlay {
+         padding: 20px 40px;
+         font-size: 22px;
+         background: linear-gradient(45deg, #ff0044, #ff5e62);
+         color: white;
+         border: none;
+         border-radius: 50px;
+         cursor: pointer;
+         box-shadow: 0 0 20px rgba(242, 0, 68, 0.6);
+         z-index: 100;
+         transition: transform 0.3s;
+      }
+
+      #btnPlay:active {
+         transform: scale(0.9);
+      }
+
+      .container {
+         width: 100%;
+         max-width: 500px;
+         height: 500px;
+         position: relative;
+         display: none; /* Se oculta hasta que Nicole pulse el botón */
+      }
+
+      .amor {
+         position: absolute;
+         left: 50%;
+         top: 45%;
+         transform: translate(-50%, -50%);
+         color: #ff0044;
+         font-size: 45px;
+         font-weight: bold;
+         text-shadow: 0 0 25px #f20044;
+         z-index: 10;
+         margin: 0;
+         animation: latido-central 0.8s infinite alternate;
+      }
+
+      p {
+         color: #ff3366;
+         position: absolute;
+         margin: 0;
+         font-size: 14px;
+         font-weight: bold;
+         text-transform: uppercase;
+         animation: latiendo 0.8s linear infinite;
+         text-shadow: 0 0 10px rgba(242, 0, 68, 0.5);
+      }
+
+      /* Coordenadas para formar el corazón grande */
+      .primera { left: 50%; bottom: 10%; } .segunda { left: 62%; bottom: 18%; }
+      .tercera { left: 74%; bottom: 28%; } .cuarta { left: 86%; bottom: 40%; }
+      .quinta { left: 92%; bottom: 55%; } .sexta { left: 88%; bottom: 70%; }
+      .septima { left: 78%; bottom: 82%; } .octava { left: 65%; bottom: 86%; }
+      .novena { left: 52%; bottom: 80%; }
+
+      .primera- { left: 40%; bottom: 10%; } .segunda- { left: 28%; bottom: 18%; }
+      .tercera- { left: 16%; bottom: 28%; } .cuarta- { left: 4%; bottom: 40%; }
+      .quinta- { left: -2%; bottom: 55%; } .sexta- { left: 2%; bottom: 70%; }
+      .septima- { left: 12%; bottom: 82%; } .octava- { left: 25%; bottom: 86%; }
+      .novena- { left: 38%; bottom: 80%; }
+
+      @keyframes latiendo {
+         0% { transform: scale(1); opacity: 0.7; }
+         50% { transform: scale(1.3); opacity: 1; }
+         100% { transform: scale(1); opacity: 0.7; }
+      }
+
+      @keyframes latido-central {
+         from { transform: translate(-50%, -50%) scale(1); }
+         to { transform: translate(-50%, -50%) scale(1.15); }
+      }
+   </style>
+</head>
+<body>
+
+   <button id="btnPlay">Para Nicole ❤️</button>
+
+   <div class="container" id="corazonContainer">
+      <h1 class="amor">Nicole</h1>
+      
+      <p class="primera">CORAZÓN</p> <p class="segunda">MI</p>
+      <p class="tercera">TODO</p> <p class="cuarta">CON</p>
+      <p class="quinta">AMO</p> <p class="sexta">TE</p>
+      <p class="septima">AMOR</p> <p class="octava">ETERNO</p>
+      <p class="novena">PARA</p>
+
+      <p class="primera-">CORAZÓN</p> <p class="segunda-">MI</p>
+      <p class="tercera-">TODO</p> <p class="cuarta-">CON</p>
+      <p class="quinta-">AMO</p> <p class="sexta-">TE</p>
+      <p class="septima-">AMOR</p> <p class="octava-">ETERNO</p>
+      <p class="novena-">PARA</p>
+   </div>
+
+   <audio id="musica" loop playsinline>
+      <source src="musica.mp3" type="audio/mpeg">
+   </audio>
+
+   <script>
+      const btn = document.getElementById('btnPlay');
+      const musica = document.getElementById('musica');
+      const corazon = document.getElementById('corazonContainer');
+
+      btn.addEventListener('click', () => {
+         // Safari requiere una interacción directa para activar el audio
+         musica.play().then(() => {
+            corazon.style.display = 'block';
+            btn.style.display = 'none';
+         }).catch(error => {
+            console.log("Error al reproducir:", error);
+            // Si hay error, mostramos el corazón igual
+            corazon.style.display = 'block';
+            btn.style.display = 'none';
+         });
+      });
+   </script>
+
+</body>
+</html>
